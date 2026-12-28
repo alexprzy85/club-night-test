@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Last Train: one night</title>
+<meta name="claude:search" content="One night in a 3D nightclub. Move an energy slider and watch up to 300 clubbers queue at the door, dance to a generated trance beat, tire, drink, rest and go home. Dark room, lasers and a train-track light screen. An early prototype for a club night management game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="3D view of the club. Drag to look around, pinch or scroll to zoom."></canvas>
+  <div id="top">
+    <p id="board"><strong id="section">Doors</strong> <span id="next">Has flashing lights. Soft lights turns them off.</span></p>
+    <div class="row">
+      <button id="money" class="chip" title="Profit so far tonight. Tap for the takings."><b id="moneyNum">£0</b></button>
+      <button id="clock" class="chip" title="The time at the club. Tap for detail."><b id="clockNum">22:00</b></button>
+      <button id="fps" class="chip" title="Frames per second, averaged over 10 seconds. Tap for detail."><b id="fpsNum">--</b> fps</button>
+      <button id="help" class="chip" title="How this works" aria-label="How this works">?</button>
+    </div>
+  </div>
+  <button id="start">Before doors</button>
+</main>
+<section id="desk" aria-label="Controls">
+  <div class="line">
+    <label for="energy">Energy <output id="energyOut" for="energy">40</output></label>
+    <div id="noise" class="noise" title="How loud it is next door. The mark is the limit, which drops at midnight.">
+      <span>Noise <b id="noiseText">--</b></span>
+      <span class="meter" aria-hidden="true"><span id="noiseFill"></span><span id="noiseLimit"></span></span>
+      <b id="noiseSaid" role="status"></b>
+    </div>
+    <button id="dancing" class="link" title="Tap to see what everyone is doing"><b id="dancingNum">0</b> dancing, <span id="insideNum">0</span> inside</button>
+  </div>
+  <input id="energy" type="range" min="0" max="100" value="40" title="High energy fills the floor, tires people out and is heard next door.">
+  <div class="line controls">
+    <fieldset title="The price of a drink">
+      <legend>Bar</legend>
+      <label><input type="radio" name="bar" value="3"><span>£3</span></label>
+      <label><input type="radio" name="bar" value="5" checked><span>£5</span></label>
+      <label><input type="radio" name="bar" value="7"><span>£7</span></label>
+    </fieldset>
+    <fieldset title="How fast the night runs. The music stays at its normal speed.">
+      <legend>Speed</legend>
+      <label><input type="radio" name="speed" value="1" checked><span>1x</span></label>
+      <label><input type="radio" name="speed" value="4"><span>4x</span></label>
+      <label><input type="radio" name="speed" value="10"><span>10x</span></label>
+    </fieldset>
+    <button id="restart" title="Empty the room and run the same night again" disabled>Restart</button>
+    <button id="replan" title="End this night and go back to before doors">Change booking</button>
+    <button id="build" title="Jump to the build. The drop lands four bars later, about 7 seconds." disabled>Bring the drop</button>
+    <button id="booth" title="Look out at the crowd from behind the decks, or back at the room">DJ view</button>
+    <button id="sound" title="Turn the sound off or on" aria-pressed="true" disabled>Sound on</button>
+    <button id="gentle" title="Turns off the white flashes and pulsing" aria-pressed="false">Soft lights</button>
+  </div>
+</section>
+<dialog id="pop" aria-labelledby="popTitle">
+  <h2 id="popTitle"></h2>
+  <div id="popBody"></div>
+  <button id="popClose">Close</button>
+</dialog>
+<dialog id="plan" aria-labelledby="planTitle">
+  <header><h2 id="planTitle">Before doors</h2><button id="planClose">Close</button></header>
+  <div id="planBody"></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
